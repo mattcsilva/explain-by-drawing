@@ -1,5 +1,7 @@
 # Drawing an explanation
 
+How a whole board is written (anatomy, followed value, text budget) is in [what a good board looks like](board-style.md). This guide covers space, color and review.
+
 ## Use space to express a relationship
 
 Nest parts inside a boundary when they belong to the thing it represents. Label the boundary with its meaning, such as a machine, process or responsibility. An arrow can indicate order, cause or transfer. Label it with an action or with the item being carried so readers can tell which relationship you mean. Use an undirected line for an association.
@@ -17,7 +19,7 @@ Start with a light background, dark text, a restrained palette and space around 
 - Try `#fffdf7` for the background and `#243447` for the text. Accent colors include blue `#1971c2`, green `#2b8a3e` and amber `#b46514`.
 - For a hand-drawn board in Excalidraw, try a handwriting font, a stroke width around 2 and roughness around 1.
 - On a board near 1080 × 760, try 34–38 for the title, 24–28 for component names and 18–23 for arrow labels. Adjust after viewing the board at the intended size.
-- Reserve margins and gaps for arrowheads and labels. Split a dense board into stages while preserving legibility.
+- Reserve margins and gaps for arrowheads and labels. Split a dense board into stages while preserving legibility. When text does not fit, enlarge the card or split the board. Do not shrink the text.
 - Leave space for the application interface when framing the drawing. Inspect the export and, when available, the board in the application.
 
 Use recognizable shapes for physical objects when their appearance helps the reader identify them. Keep every mark that you add tied to the explanation.

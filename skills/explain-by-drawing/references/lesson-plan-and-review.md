@@ -30,7 +30,7 @@ State the depth of the picture precisely. A comparison might illustrate the effe
 | What happens on each attempt? | `cycle` | Feedback that changes the next attempt and a condition for exiting |
 | What changes between these cases? | `compare` | Comparable cases with a controlled difference |
 | Where does this happen or belong? | `regions` | Meaningful boundaries and the information that crosses them |
-| Which outcome follows from this condition? | Labeled fork, drawn directly | The state being tested, the rule at the fork and the destination of each relevant outcome |
+| Which outcome follows from this condition? | Labeled fork, drawn directly or with the [free layout](free-layout.md) | The state being tested, the rule at the fork and the destination of each relevant outcome |
 | Why do these shapes or quantities correspond? | Annotated objects, aligned strips or axes, drawn directly | The shared reference, the correspondence and the visible feature that establishes the claim |
 
 The supplied region layout supports two regions with a round trip. The cycle layout supports four stages. Pick a manual layout or another format when the example requires a different structure.

@@ -1,5 +1,6 @@
 {
   "layout": "compare",
+  "language": "en",
   "question": "Will the text return when the editor reopens?",
   "example": "Type the same phrase, “meeting at 2 pm”, into a simple editor in each case.",
   "change": "Both sessions end the same way. Only one writes the phrase to a file before closing.",

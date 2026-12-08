@@ -1,0 +1,167 @@
+{
+  "name": "alugar-ou-comprar-barras",
+  "width": 1440,
+  "language": "pt-BR",
+  "elements": [
+    {
+      "type": "header",
+      "title": "Alugar ou comprar um imóvel: o que muda no dinheiro e no risco?",
+      "tags": "Exemplo inventado, só para ensinar. O preço (R$ 500 mil), o aluguel (R$ 2.600), a entrada (R$ 100 mil) e os juros (0,9% ao mês) são números redondos que eu escolhi; não são valores de mercado.",
+      "intro": [
+        "Os dois caminhos gastam dinheiro todo mês. Alugar paga moradia mês a mês e deixa o risco do preço com o dono do imóvel. Comprar troca uma entrada alta e uma dívida longa por um patrimônio, e traz o risco do preço para quem compra.",
+        "Exemplo acompanhado: Ana, um apartamento de R$ 500 mil, aluguel de R$ 2.600 por mês e R$ 100 mil guardados para a entrada."
+      ]
+    },
+    {
+      "type": "terms",
+      "cols": 4,
+      "items": [
+        {
+          "term": "entrada",
+          "text": "A parte do preço paga à vista. O banco empresta o resto e fica com o imóvel como garantia."
+        },
+        {
+          "term": "financiamento",
+          "text": "Empréstimo longo para comprar o imóvel, pago em parcelas mensais durante anos."
+        },
+        {
+          "term": "parcela",
+          "text": "O valor pago todo mês ao banco enquanto a dívida do financiamento não termina."
+        },
+        {
+          "term": "juros",
+          "text": "O preço do empréstimo: uma taxa cobrada todo mês sobre o saldo que ainda falta pagar."
+        },
+        {
+          "term": "amortização",
+          "text": "A fatia da parcela que de fato reduz a dívida. O resto da parcela são os juros daquele mês."
+        },
+        {
+          "term": "reajuste",
+          "text": "O aumento periódico previsto no contrato de aluguel, para acompanhar os preços."
+        },
+        {
+          "term": "patrimônio",
+          "text": "O que sobra se o imóvel for vendido e a dívida quitada: o que fica no nome da pessoa."
+        },
+        {
+          "term": "valorização",
+          "text": "Quanto o preço do imóvel sobe, ou desce, com o tempo. Ninguém sabe o número antes."
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "O MESMO APARTAMENTO EM CADA CAMINHO",
+      "cols": 2,
+      "bodySize": 19,
+      "items": [
+        {
+          "title": "Alugar: R$ 2.600 por mês",
+          "body": [
+            "No mês 1: aluguel, nenhuma dívida, e os R$ 100 mil continuam com Ana.",
+            "Por quê: o aluguel compra moradia por um mês; ele não vira pedaço do imóvel.",
+            "Em 30 anos: R$ 936 mil pagos, sem contar os aumentos anuais, e nenhum imóvel no nome dela.",
+            "No risco: se o aluguel subir, a conta sobe; se o imóvel desvalorizar, o prejuízo é do dono."
+          ]
+        },
+        {
+          "title": "Comprar: R$ 3.750 por mês",
+          "body": [
+            "No mês 1: R$ 100 mil de entrada e a parcela sobre R$ 400 mil financiados.",
+            "Por quê: dos R$ 3.750, R$ 3.600 são juros e só uns R$ 150 abatem a dívida; por isso ela cai devagar no começo.",
+            "Em 30 anos: R$ 1,45 milhão com a entrada, e o imóvel quitado.",
+            "No risco: se o imóvel desvalorizar ou Ana vender cedo, o prejuízo é dela e a dívida continua."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "bars",
+      "title": "QUANTO SAI DO BOLSO EM 30 ANOS (VALORES INVENTADOS)",
+      "items": [
+        {
+          "label": "Alugar",
+          "value": 936,
+          "text": "R$ 936 mil",
+          "tone": "amber",
+          "note": "Só aluguel, sem reajuste. No fim, Ana não tem imóvel."
+        },
+        {
+          "label": "Comprar",
+          "value": 1450,
+          "text": "R$ 1,45 milhão",
+          "tone": "blue",
+          "note": "Entrada de R$ 100 mil mais as parcelas. No fim, o imóvel está quitado e é dela."
+        }
+      ],
+      "caption": "As duas barras usam a mesma escala, então o tamanho mostra a diferença."
+    },
+    {
+      "type": "table",
+      "title": "O QUE PODE DAR ERRADO, PARA CADA LADO",
+      "boxes": "cells",
+      "numbered": true,
+      "heads": [
+        "Situação",
+        "Quem aluga",
+        "Quem compra",
+        "O que decide"
+      ],
+      "widths": [
+        1.15,
+        1.25,
+        1.35,
+        1.5
+      ],
+      "rows": [
+        [
+          "O aluguel sobe no reajuste anual",
+          "A conta do mês sobe e aperta o orçamento.",
+          "Nada muda: a parcela segue igual neste exemplo.",
+          "O contrato de aluguel costuma prever reajuste; o financiamento de juros fixos, não."
+        ],
+        [
+          "A renda da casa cai pela metade",
+          "Dá para mudar para um imóvel mais barato, pagando a multa se o contrato prever.",
+          "A dívida continua igual; atrasar parcelas pode levar o imóvel a leilão.",
+          "A dívida não diminui quando a renda diminui."
+        ],
+        [
+          "Os preços dos imóveis caem 20%",
+          "O aluguel do mesmo imóvel tende a cair no contrato seguinte.",
+          "O imóvel passa a valer R$ 400 mil; se ficar abaixo da dívida, vender não quita o financiamento.",
+          "No aluguel o preço é problema do dono; na compra, passa a ser de Ana."
+        ],
+        [
+          "Ana quer se mudar em 2 anos",
+          "Aviso e mudança; o resto do dinheiro fica livre para ela.",
+          "Dos R$ 90 mil pagos em 2 anos, só uns R$ 4 mil abateram a dívida.",
+          "Imóvel leva meses para vender; o aluguel termina com um aviso."
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "state",
+      "title": "O que este quadro explica",
+      "text": [
+        "Alugar deixa Ana sem dívida e com os R$ 100 mil livres, mas sem imóvel: R$ 936 mil gastos em 30 anos. Comprar custa uns R$ 500 mil a mais no total e entrega um imóvel quitado, que pode valer mais ou menos do que ela pagou.",
+        "Nenhum dos dois ganha sozinho: o resultado depende de quanto o imóvel se valoriza, de quanto o aluguel sobe e do que Ana faria com o dinheiro que não gastou."
+      ]
+    },
+    {
+      "type": "callout",
+      "kind": "limit",
+      "title": "Onde este exemplo deixa de valer",
+      "text": [
+        "O quadro não calcula quem sai na frente. Faltam o rendimento dos R$ 100 mil que Ana não gastou, o reajuste do aluguel, a valorização do imóvel, condomínio, impostos e seguro. São esses itens que decidem o resultado.",
+        "Aqui os juros são fixos pelos 30 anos; em contratos de taxa variável a parcela também muda. Isto não é recomendação: a escolha depende da renda, de quanto tempo a pessoa vai ficar e das regras do lugar."
+      ]
+    },
+    {
+      "type": "footer",
+      "note": "Exemplo didático com dados inventados; nenhum número vem do mercado e nenhuma regra de contrato foi conferida aqui."
+    }
+  ]
+}

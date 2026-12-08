@@ -1,0 +1,31 @@
+{
+  "name": "retry-pagina",
+  "width": 1440,
+  "language": "pt-BR",
+  "elements": [
+    { "type": "header",
+      "title": "O que acontece quando uma chamada ao serviço falha?",
+      "tags": "Exemplo inventado para ensinar a ideia. Os números (2 s, 3 tentativas, 30 s) são ilustrativos: cada biblioteca tem os seus.",
+      "intro": "O cliente não desiste na primeira falha: espera um pouco, tenta de novo e, se o serviço continua doente, para de chamar e devolve uma resposta reserva. Exemplo acompanhado: o perfil do usuário 42, pedido ao serviço pagamentos com GET /perfil/42.",
+      "chips": [ { "text": "Abre em: como o circuit breaker decide abrir e fechar", "link": "circuit-breaker-pagina" } ],
+      "note": "Este quadro é o detalhe do passo 5 do mapa de resiliência." },
+    { "type": "terms", "cols": 3, "items": [
+      { "term": "timeout", "text": "O tempo máximo que o cliente espera uma resposta. Passou disso, a chamada conta como falha." },
+      { "term": "backoff", "text": "Espera crescente entre tentativas: cada espera é maior que a anterior, para o serviço respirar." },
+      { "term": "idempotente", "text": "Uma chamada que pode ser repetida sem mudar nada além do primeiro efeito. Um GET de leitura é; uma cobrança não é." },
+      { "term": "circuit breaker", "text": "Uma chave no cliente: depois de falhas seguidas, ela abre e as chamadas nem saem mais por um tempo." },
+      { "term": "resposta reserva", "text": "O que o cliente devolve quando não consegue chamar: por exemplo o último perfil guardado." },
+      { "term": "falha", "text": "Timeout, conexão recusada ou resposta de erro do servidor. Erro do pedido (como 404) não conta." } ] },
+    { "type": "steps", "title": "UMA CHAMADA, PASSO A PASSO", "heads": ["Passo", "O que acontece", "Por quê"], "rows": [
+      ["Envia", "O cliente manda GET /perfil/42 ao serviço pagamentos e começa a contar 2 s.", "Sem limite de tempo, uma chamada travada segura uma thread e pode derrubar o cliente junto."],
+      ["Falha por timeout", "Passaram 2 s sem resposta. O cliente marca a tentativa 1 de 3 como falha.", "Um timeout curto separa o serviço lento do serviço morto sem prender quem chamou."],
+      ["Espera", "Espera 200 ms. Se a próxima tentativa falhar, espera 400 ms (o dobro).", "Repetir na hora só aumenta a carga de um serviço que já está com problema. A espera crescente dá tempo para ele se recuperar."],
+      ["Repete", "Manda o mesmo pedido de novo (tentativa 2 de 3) e depois, se precisar, a tentativa 3.", "Falhas curtas, como uma troca de instância, costumam passar na segunda ou terceira tentativa. Só vale para chamadas idempotentes."],
+      ["3ª falha seguida", "A terceira tentativa também falhou. O circuit breaker abre e as chamadas ao pagamentos param por 30 s.", "Três falhas seguidas indicam que insistir não vai ajudar agora. Parar protege o serviço doente e o próprio cliente."],
+      ["Resposta reserva", "Quem chamou recebe na hora o último perfil guardado, marcado como possivelmente desatualizado.", "Uma resposta velha e honesta é melhor que um erro: a tela continua funcionando enquanto o serviço volta."] ] },
+    { "type": "callout", "kind": "limit", "title": "O que este quadro não mostra",
+      "text": ["Só repita chamadas que podem ser repetidas sem efeito colateral. Uma cobrança repetida cobra duas vezes; por isso o exemplo é um GET de leitura.",
+               "Quando o circuit breaker volta a fechar está no quadro seguinte: ele deixa passar uma chamada de teste depois dos 30 s."] },
+    { "type": "footer", "legend": "O chip âmbar abre outro quadro.", "note": "Exemplo didático com dados inventados. Nenhum número vem de um sistema real; confira os valores da biblioteca que o seu serviço usa." }
+  ]
+}

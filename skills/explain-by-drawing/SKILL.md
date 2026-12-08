@@ -1,11 +1,29 @@
 ---
 name: explain-by-drawing
-description: "Use when someone asks for a drawing or diagram to explain a concept, show how something works, or show why a result is true. Requests include 'draw how it works', 'desenha pra eu entender' and 'mostre isso em um esquema'. Create an editable drawing with a short reading guide, or expand part of an existing board when the learner asks for more detail. Supports standalone SVG and Excalidraw in Obsidian."
+description: "Use when someone asks for a drawing or diagram to explain a concept, show how something works, or show why a result is true. Requests include 'draw how it works', 'desenha pra eu entender' and 'mostre isso em um esquema'. Create an editable drawing with a short reading guide, or expand part of an existing board when the learner asks for more detail. Supports editable Excalidraw boards, standalone SVG, compact diagrams, page layouts and linked lessons. Skip text-only explanations unless the user asks for a drawing."
 ---
 
 # Explain by Drawing
 
-Use a drawing to help the learner locate something, follow a change or predict a consequence. Include a short reading guide with each drawing you create or update. Respect the user's choice of format. When the format is open and an Obsidian integration is already available, prefer an editable Excalidraw board.
+Use a drawing to help the learner locate something, follow a change or predict a consequence. Include a short reading guide with each drawing you create or update. Respect the user's choice of format. When the format is open, deliver an editable Excalidraw board and a matching SVG preview. Both files work without a vault. Use Obsidian when the user chooses it.
+
+## Choose a starting point
+
+Follow one concrete example from the question to its answer. Choose the smallest drawing that shows why the result follows. Preserve the reader's language, including generated captions. Use fictional data when illustrating a mechanism without supplied facts. Label assumptions and limits.
+
+| Reader needs | Start here | Generator |
+|---|---|---|
+| A short sequence, cycle, comparison or exchange | [Fixed examples](references/worked-examples.md) | `scripts/draw.cjs` |
+| A few steps with short explanations | [Compact example](assets/compact/variable-compact.json) | `scripts/layout.cjs` |
+| A page with a question, terms, a flow, table, bars or reasons for each step | [Board forms](references/board-forms.md) and [page specs](assets/page/) | `scripts/layout.cjs` |
+| A custom fork, loop or arrangement | [Free layout](references/free-layout.md) | `scripts/layout.cjs` |
+| An overview and navigable details | [Linked series](references/linked-series.md) and [payment specs](assets/series/) | `scripts/series.cjs` |
+
+Resolve scripts and examples relative to this skill. Work in the authorized project directory. Adapt a copy of a matching JSON example. Replace the sample content, names and links. Remove unused blocks. Set the language explicitly and consult the [field reference](references/free-layout.md) for layout specs. Keep the source spec when future revisions are likely.
+
+Run the selected script with Node.js 18 or later, the input JSON and a fresh output directory. For a series, pass a directory of named layout specs as input. Read warnings, shorten labels or split crowded boards, then regenerate. Use the [style guide](references/board-style.md) to check readability. When reasons depend on sources, see [evidence tags](references/evidence-tags.md).
+
+Keep linked previews together and run `node scripts/check-series.cjs OUTPUT` after moving them. Trace the route from the map into a detail and back in both formats. The checker tests file targets and anchor agreement. A person still needs to assess reading order and meaning. For a complex lesson, use the [reader test](references/reader-test.md). If the environment already authorizes delegation, the [helper brief](references/helper-brief.md) describes how to share the task. A worker with no delegation authority completes its own checks.
 
 ## Identify the requested result and check feasibility
 
@@ -44,9 +62,9 @@ Where helpful, vary one condition and ask for a prediction, such as what happens
 ## Review and deliver
 
 1. Cover the reading guide and trace the example on the drawing. Point to what establishes the answer. Follow each relevant alternative to its result and, for a detail view, back to the named step. If a necessary link exists only in prose, add the missing mark, intermediate state or path. Check the facts and the conclusion under the conditions shown.
-2. Inspect the rendered board at reading size. Check text clipping, arrow direction, labels, contrast, margins and the footer. Correct the drawing and regenerate affected previews.
+2. Inspect the rendered board at reading size. With a supported browser, `node scripts/render.cjs INPUT.svg NEW.png` makes an optional image for inspection. Keep the SVG for navigation. Check text clipping, arrow direction, labels, contrast, margins and the footer. Correct the drawing and regenerate affected previews.
 3. Preserve the editable original and the user's annotations. Before changing an existing board, read its current version, preserve a recoverable copy and reconcile recent edits. Use a fresh directory when running the generator.
-4. Deliver the requested result and a brief indication of where to resume. For a new or updated drawing, confirm the saved output at its destination and provide the editable file or board link. Describe which preview or application view you inspected. If rendering was unavailable, state that visual review is still pending.
+4. Deliver the requested result and a brief indication of where to resume. For a new or updated drawing, confirm the saved output at its destination and provide the editable file or board link and the requested preview. For a series, identify the starting board. Describe which preview or application view you inspected. If rendering was unavailable, state that visual review is still pending.
 
 ## Optional study memory
 

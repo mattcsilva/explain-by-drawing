@@ -3,15 +3,21 @@
 // Node.js 18+, standard library only. Pure layout plus two renderers.
 const fs = require('node:fs');
 const path = require('node:path');
+const paths = require('./paths.cjs');
 const COLORS = {
   blue: ['#1971c2', '#e7f5ff'], purple: ['#6741d9', '#f3f0ff'],
   green: ['#2b8a3e', '#ebfbee'], amber: ['#9c5700', '#fff4e6']
 };
 const INK = '#243447', PAPER = '#fffdf7', M = 48;
-const DEFAULT_CAPTIONS = {
-  example: 'Example:', change: 'What changes:', stop: 'When to stop:',
-  takeaway: 'Takeaway:', limit: 'Limit of the example:'
+// Caption prefixes by board language. The default is pt-BR; set "language": "en" for English.
+const CAPTIONS_BY_LANGUAGE = {
+  'pt-BR': { example: 'Exemplo:', change: 'O que muda:', stop: 'Quando sair do ciclo:',
+    takeaway: 'O que isso explica:', limit: 'Limite do exemplo:' },
+  en: { example: 'Example:', change: 'What changes:', stop: 'When to stop:',
+    takeaway: 'Takeaway:', limit: 'Limit of the example:' }
 };
+const DEFAULT_LANGUAGE = 'pt-BR';
+const DEFAULT_CAPTIONS = CAPTIONS_BY_LANGUAGE[DEFAULT_LANGUAGE];
 function need(ok, message) { if (!ok) throw new Error(message); }
 function str(s, label, max = 700) {
   need(typeof s === 'string' && s.trim().length > 0 && s.length <= max,
@@ -22,6 +28,8 @@ function validate(s) {
   need(s && typeof s === 'object', 'Input must be a JSON object.');
   need(['sequence', 'cycle', 'compare', 'regions'].includes(s.layout), 'Choose the sequence, cycle, compare or regions layout.');
   ['question', 'example', 'takeaway', 'limit'].forEach(k => str(s[k], k));
+  need(s.language === undefined || Object.hasOwn(CAPTIONS_BY_LANGUAGE, s.language),
+    `language must be one of: ${Object.keys(CAPTIONS_BY_LANGUAGE).join(', ')}.`);
   if (s.captions !== undefined) {
     need(s.captions && typeof s.captions === 'object' && !Array.isArray(s.captions), 'captions must be an object.');
     for (const [key, value] of Object.entries(s.captions)) {
@@ -81,7 +89,7 @@ function wrap(text, width, size, maxLines = 30) {
 function buildScene(spec) {
   validate(spec);
   const W = spec.layout === 'sequence' && spec.nodes.length === 4 ? 1680 : 1280;
-  const captions = { ...DEFAULT_CAPTIONS, ...spec.captions };
+  const captions = { ...CAPTIONS_BY_LANGUAGE[spec.language || DEFAULT_LANGUAGE], ...spec.captions };
   function captioned(key) {
     return captions[key] ? `${captions[key]} ${spec[key]}` : spec[key];
   }
@@ -242,10 +250,9 @@ function toExcalidraw(scene) {
 }
 function main(argv) {
   need(argv.length === 2, 'Usage: node draw.cjs input.json new-output-directory');
-  const spec = JSON.parse(fs.readFileSync(argv[0], 'utf8').replace(/^\uFEFF/, ''));
-  const scene = buildScene(spec), out = path.resolve(argv[1]);
-  need(!fs.existsSync(out), 'The output directory already exists. Choose a new directory to preserve existing drawings.');
-  fs.mkdirSync(out, { recursive: true });
+  const spec = JSON.parse(fs.readFileSync(paths.resolveInput(argv[0]), 'utf8').replace(/^\uFEFF/, ''));
+  const scene = buildScene(spec), out = paths.resolveOutput(argv[1]);
+  fs.mkdirSync(out, { recursive: false });
   fs.writeFileSync(path.join(out, 'board.svg'), toSVG(scene));
   fs.writeFileSync(path.join(out, 'board.excalidraw'), JSON.stringify(toExcalidraw(scene), null, 2));
   fs.writeFileSync(path.join(out, 'verification.json'), JSON.stringify({

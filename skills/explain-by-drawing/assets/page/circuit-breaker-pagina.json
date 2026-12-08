@@ -1,0 +1,25 @@
+{
+  "name": "circuit-breaker-pagina",
+  "width": 1440,
+  "language": "pt-BR",
+  "elements": [
+    { "type": "header",
+      "title": "Como o circuit breaker decide abrir e voltar a fechar?",
+      "tags": "Exemplo inventado para ensinar a ideia. Os números (3 falhas, 30 s) são ilustrativos: cada biblioteca tem os seus limites e nomes de estado.",
+      "intro": "O circuit breaker é uma chave no cliente com três estados. Fechado: as chamadas passam e cada tentativa que falha é contada. Aberto: as chamadas nem saem. Meio-aberto: uma chamada de teste decide se a chave fecha. Exemplo acompanhado: o mesmo serviço pagamentos do quadro anterior.",
+      "chips": [ { "text": "Volta ao mapa: o que acontece com uma chamada que falha?", "link": "retry-pagina" } ] },
+    { "type": "cards", "title": "OS TRÊS ESTADOS", "cols": 3, "items": [
+      { "badge": 1, "title": "Fechado", "body": ["O que faz: deixa as chamadas passarem e conta cada tentativa que falha, mesmo dentro de uma só chamada.", "Por quê: enquanto o serviço responde, não há motivo para interferir."] },
+      { "badge": 2, "title": "Aberto (30 s)", "body": ["O que faz: as chamadas nem saem. O cliente responde na hora com a resposta reserva.", "Por quê: sem carga, o serviço doente tem 30 s para se recuperar, e o cliente não gasta tempo esperando timeouts."] },
+      { "badge": 3, "title": "Meio-aberto", "body": ["O que faz: deixa passar uma única chamada de teste.", "Por quê: voltar com todo o tráfego de uma vez poderia derrubar o serviço de novo. Uma chamada é o teste mais barato."] } ] },
+    { "type": "table", "title": "AS TRANSIÇÕES", "boxes": "cells", "heads": ["De", "Para", "Quando", "Por quê"], "widths": [1, 1, 1.4, 2.2], "rows": [
+      ["Fechado", "Aberto", "3 falhas seguidas, de quaisquer chamadas ao serviço.", "Três falhas seguidas indicam que insistir não ajuda agora."],
+      ["Aberto", "Meio-aberto", "Passaram 30 s.", "É tempo suficiente para um reinício ou uma troca de instância."],
+      ["Meio-aberto", "Fechado", "A chamada de teste deu certo.", "O serviço voltou: o tráfego normal pode passar."],
+      ["Meio-aberto", "Aberto", "A chamada de teste falhou.", "O serviço ainda está doente: mais 30 s sem carga."] ] },
+    { "type": "callout", "kind": "limit", "title": "O que este quadro não mostra",
+      "text": ["O que conta como falha (timeout, erro do servidor, conexão recusada) e se a janela de contagem é fixa ou deslizante dependem da biblioteca.",
+               "A resposta reserva (por exemplo o último perfil guardado) e o tempo que ela vale são decisão de cada serviço."] },
+    { "type": "footer", "legend": "O chip âmbar abre outro quadro.", "note": "Exemplo didático com dados inventados. Nenhum número vem de um sistema real; confira os valores da biblioteca que o seu serviço usa." }
+  ]
+}

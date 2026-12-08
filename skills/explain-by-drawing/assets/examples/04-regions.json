@@ -1,5 +1,6 @@
 {
   "layout": "regions",
+  "language": "en",
   "question": "Where does a test run in a remote workspace?",
   "example": "You start a test on your laptop and see the result returned by another computer.",
   "nodes": [

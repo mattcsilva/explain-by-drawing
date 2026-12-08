@@ -1,5 +1,6 @@
 {
   "layout": "sequence",
+  "language": "en",
   "question": "How does a piece of text become numbers?",
   "example": "Follow the word “cat”. The ID and vector in this example are invented.",
   "nodes": [

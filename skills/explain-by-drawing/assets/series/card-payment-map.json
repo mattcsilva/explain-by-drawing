@@ -1,0 +1,24 @@
+{
+  "name": "card-payment-map",
+  "width": 1440,
+  "language": "en",
+  "elements": [
+    { "type": "header",
+      "title": "How does a card payment get from the Pay click to the shop's bank account?",
+      "tags": "Made up: Lucas, Casa do Cafe, the $100 order and the $3 fee. A simplified model; real providers differ.",
+      "intro": "The card is approved in seconds, but the money moves later: the shop asks for it, and then the banks move it. Followed example: Lucas buys a $100 order from Casa do Cafe, and the shop is paid $97 after a $3 fee. Start here, then open the board for the part you want in detail." },
+    { "type": "terms", "cols": 4, "items": [
+      { "term": "Gateway", "text": "The service that takes the card details and sends the payment on." },
+      { "term": "Issuer", "text": "The bank that issued the shopper's card. It decides yes or no." },
+      { "term": "Acquirer", "text": "The shop's own bank-side provider. It collects the money from the issuer and pays the shop." },
+      { "term": "Capture", "text": "The shop's request to collect a payment that was approved." } ] },
+    { "type": "flow", "title": "FROM THE PAY CLICK TO THE SHOP'S ACCOUNT", "cols": 4, "items": [
+      { "title": "Click Pay", "body": ["What: Lucas's card details go from his browser to the gateway.", "Why: the shop's server never holds the card number."] },
+      { "title": "Approval", "body": ["What: the issuer checks the balance and fraud rules, then says yes or no. $100 is held.", "Why: only the issuer knows the balance. A hold is not a move."], "chip": { "text": "Opens in: the approval, step by step", "link": "card-payment-authorization" } },
+      { "title": "Capture and move", "body": ["What: the shop asks to collect the approved $100. The banks then move it, and the acquirer keeps the $3 fee (made up).", "Why: the approval only reserved the money; this is when it leaves Lucas's account."], "chip": { "text": "Opens in: from capture to the shop's account", "link": "card-payment-settlement" } },
+      { "title": "Payout", "body": ["What: the remaining $97 is paid into the shop's bank account, about 2 days later (made up).", "Why: the shop is paid from its balance in batches, not on each sale."] } ] },
+    { "type": "callout", "kind": "limit", "title": "Where this example stops being true",
+      "text": "Refunds, chargebacks and extra bank checks are not drawn. Each chip opens the board for that part." },
+    { "type": "footer", "legend": "The amber chips open the detail boards.", "note": "A simplified model with invented data, not checked against a source." }
+  ]
+}

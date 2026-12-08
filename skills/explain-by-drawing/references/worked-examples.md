@@ -42,6 +42,12 @@ The location of each part contributes to the answer. Moving execution into the l
 
 You can apply the same reasoning to a client and server, departments or devices. Name the boundary you chose. For a one-way transfer, use a more suitable layout or draw that single direction manually.
 
+## 5. Follow one value through four cards (the target style)
+
+“Como um pedido de foto vira uma miniatura pronta?”
+
+Follow one upload, `upload-1`, through four steps. Each card shows the value as it looks at that step (a job, a width, a status) and one short sentence about what the part does to it. The arrows name what moves. The closing lines give the answer and the case the example does not cover. This is the shape to aim for on most boards: read [what a good board looks like](board-style.md) first. [Input](../assets/examples/05-trace-pt.json) · [Preview](../assets/examples/05-trace-pt.png)
+
 ## Reuse a worked example
 
 Write the new lesson plan before replacing its labels. Check whether the layout still represents the relationship accurately, and follow the new example all the way through to its conclusion.

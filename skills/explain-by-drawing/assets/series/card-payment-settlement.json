@@ -1,0 +1,30 @@
+{
+  "name": "card-payment-settlement",
+  "width": 1440,
+  "language": "en",
+  "elements": [
+    { "type": "header",
+      "title": "How does the approved $100 become money in the shop's account?",
+      "tags": "Made up: Lucas, Casa do Cafe, the $100 sale, the $3 fee and the 2-day payout. A simplified model: real providers differ.",
+      "intro": "Approval only holds the money. The shop must ask for it (capture), the banks then move it, and the shop is paid out after a fee. Followed example: Lucas's $100 order, $3 fee, $97 paid to Casa do Cafe's bank account.",
+      "chips": [
+        { "text": "Back to: the map", "link": "card-payment-map" },
+        { "text": "Back to: the approval, step by step", "link": "card-payment-authorization" } ] },
+    { "type": "terms", "cols": 3, "items": [
+      { "term": "Capture", "text": "The shop's request to collect an approved payment. Without it, the hold expires and nothing is collected." },
+      { "term": "Batch", "text": "A group of the day's captured payments, sent together." },
+      { "term": "Debit", "text": "The bank's posting that takes the money out of the shopper's account." },
+      { "term": "Settlement", "text": "The banks moving the money between them." },
+      { "term": "Merchant balance", "text": "The shop's money held by the acquirer, not yet in the shop's bank account." },
+      { "term": "Payout", "text": "The transfer from the merchant balance to the shop's own bank account." } ] },
+    { "type": "steps", "title": "FROM APPROVED TO PAID OUT", "heads": ["Step", "What happens", "Why"], "rows": [
+      ["Capture", "The shop's system asks the gateway to collect the approved $100, usually when the order ships. Some shops capture at once.", "The approval only holds money. Capture takes it, so the shop charges only for what it sends."],
+      ["Batch", "The acquirer groups the day's captured payments into one batch and sends it through the card network.", "Banks exchange many payments at once. That is cheaper than sending each one alone."],
+      ["Debit", "Lucas's bank receives the batch and posts the $100 debit to his account.", "This is when the money actually leaves Lucas's account. The hold becomes a debit."],
+      ["Settlement", "The banks move the money between them. The acquirer credits the shop's merchant balance with $100 minus a $3 fee (made up): $97.", "The acquirer keeps its fee for the work. The shop gets the rest, but not yet in its bank account."],
+      ["Payout", "The merchant balance is paid into Casa do Cafe's bank account, 2 days later (made up).", "The shop gets its money in the account it uses to pay its bills."] ] },
+    { "type": "callout", "kind": "limit", "title": "What this board does not show",
+      "text": ["Refunds, chargebacks (when Lucas disputes the charge with his bank) and currency changes. They can take money back out after the payout.", "The fee and the 2-day payout are made up. Each provider sets its own."] },
+    { "type": "footer", "legend": "The amber chips open the other boards.", "note": "Made up: $100 sale, $3 fee, 2-day payout. Not checked against a source; timing and fees vary by provider." }
+  ]
+}

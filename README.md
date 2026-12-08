@@ -4,6 +4,19 @@ Ask a question and get an editable drawing with a short guide. The skill can cre
 
 ![A drawing that follows the word “cat” to a token ID and then to a vector](skills/explain-by-drawing/assets/examples/01-sequence.png)
 
+## Version 3
+
+Start with a short drawing, expand it into a page when the reader needs the reasons behind each step, or build a linked lesson. The generators run offline and use only Node.js built-ins. They produce editable Excalidraw files and SVG previews. The optional PNG renderer uses a locally installed browser.
+
+| Drawing | Example | Guide |
+|---|---|---|
+| Compact | [One variable through a change](skills/explain-by-drawing/assets/compact/variable-compact.png) | [Style](skills/explain-by-drawing/references/board-style.md) |
+| Page | [A photo upload across two systems](skills/explain-by-drawing/assets/page/photo-upload-page.png) | [Forms and examples](skills/explain-by-drawing/references/board-forms.md) |
+| Custom layout | [Upload worker](skills/explain-by-drawing/assets/free-layout/photo-upload-worker.png) | [Layout fields](skills/explain-by-drawing/references/free-layout.md) |
+| Linked series | [Card payment overview](skills/explain-by-drawing/assets/series/card-payment-map.png) | [Navigation](skills/explain-by-drawing/references/linked-series.md) |
+
+**Upgrading.** The public skill ID stays `explain-by-drawing`. Back up local changes and replace the entire installed folder with the new version. The original `draw.cjs` command remains available. If you used a private copy named `explain-by-drawing-v3`, update explicit skill IDs and allowlists in your agents before retiring that copy. Keep one active installation to avoid duplicate triggers. Check the skill catalog in a new session. Existing boards and annotations stay in their original locations.
+
 ## Install and try it
 
 1. [Download the current project ZIP](https://github.com/mattcsilva/explain-by-drawing/archive/refs/heads/main.zip) and extract it, or clone this repository.
@@ -19,7 +32,7 @@ For OpenCode, choose the installation location that fits how you work.
 | One project | `<project>/.opencode/skills/explain-by-drawing/` |
 | All your projects | `~/.config/opencode/skills/explain-by-drawing/` |
 
-This folder follows the Agent Skills format. Automatic selection was tested in OpenCode with DeepSeek V4.1 Flash Free. In another compatible agent, use its documented skills directory. You can also request the skill by name, as in “Use explain-by-drawing to explain how a cache hit works.” [Agent Skills specification](https://agentskills.io/specification) · [OpenCode installation paths](https://opencode.ai/docs/skills/)
+This folder follows the Agent Skills format. In another compatible agent, use its documented skills directory. You can also request the skill by name, as in “Use explain-by-drawing to explain how a cache hit works.” [Agent Skills specification](https://agentskills.io/specification) · [OpenCode installation paths](https://opencode.ai/docs/skills/)
 
 ## What you need
 
@@ -40,6 +53,26 @@ node skills/explain-by-drawing/scripts/draw.cjs skills/explain-by-drawing/assets
 
 Open `token-board/board.svg` in a browser. To move the shapes and labels yourself, open `token-board/board.excalidraw` in Excalidraw. The worked examples also cover a revision cycle, a comparison and a round trip between two machines. [Worked examples](skills/explain-by-drawing/references/worked-examples.md) · [Layout components](skills/explain-by-drawing/references/components.md) · [Lesson planning](skills/explain-by-drawing/references/lesson-plan-and-review.md)
 
+## Build a linked lesson
+
+From the repository root, choose a new destination and run the following commands.
+
+```sh
+node skills/explain-by-drawing/scripts/series.cjs skills/explain-by-drawing/assets/series payment-lesson
+node skills/explain-by-drawing/scripts/check-series.cjs payment-lesson
+```
+
+Open `payment-lesson/card-payment-map.svg` in a browser. Follow a detail chip and use its return link. Keep the SVG files together when sharing. Edit the matching `.excalidraw` files in a compatible editor. Wiki-link navigation depends on the host. A PNG is a static preview.
+
+For a single custom page, try these commands.
+
+```sh
+node skills/explain-by-drawing/scripts/layout.cjs skills/explain-by-drawing/assets/page/photo-upload-page.json upload-lesson
+node skills/explain-by-drawing/scripts/render.cjs upload-lesson/photo-upload-page.svg upload-preview.png
+```
+
+Only the second command needs a browser. Set `BROWSER_PATH` if automatic discovery fails. Render trusted files only. The generators require an existing parent and a fresh destination under the working directory, system temporary directory or an explicit `EXPLAIN_BY_DRAWING_OUT` root. A successful geometry check still leaves factual accuracy, link meaning and visual readability to review.
+
 ## Optional study memory
 
 To resume a lesson across chats, copy `optional/continuous-study/` alongside `explain-by-drawing/`. Give the agent the path to your Obsidian vault and permission to maintain the relevant study notes. The optional helper that snapshots notes before an edit requires Python 3.9 or later. [Study memory instructions](optional/continuous-study/SKILL.md)
@@ -50,7 +83,10 @@ For a drawing or activation issue, include the prompt, the agent and model you u
 
 ```sh
 node skills/explain-by-drawing/scripts/verify.cjs
+node tests/examples.cjs
 ```
+
+The second command builds every example twice, compares the exports, checks preview dimensions and assembles both linked sets. The first command reports blocked filesystem checks separately and exits with status 2 when the host denies link creation. Run it on a host that permits links before treating the suite as complete.
 
 ## License
 

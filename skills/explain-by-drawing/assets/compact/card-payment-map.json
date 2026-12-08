@@ -1,0 +1,25 @@
+{ "name": "card-payment-map", "width": 2000, "language": "en", "elements": [
+  {"type": "text", "id": "title", "x": 40, "y": 36, "width": 1920, "size": 34, "color": "#243447", "text": "How does a card payment get from the Pay click to the shop's bank account?"},
+  {"type": "text", "id": "lead", "below": "title", "gap": 12, "x": 40, "width": 1920, "size": 20, "color": "#243447", "text": "The card is approved in seconds, but the money moves later: the shop must ask for it, and then the banks move it."},
+  {"type": "text", "id": "example", "below": "lead", "gap": 8, "x": 40, "width": 1920, "size": 17, "color": "#5c677d", "text": "Followed example: Lucas buys a $100 order from Casa do Cafe, and the shop is paid $97 after a $3 fee. The shop, the names and the fee are made up."},
+  {"type": "rect", "id": "terms_band", "region": true, "x": 40, "y": 180, "width": 1920, "fit": ["terms_h", "terms"], "pad": 30, "color": "#6741d9", "fill": "#f3f0ff"},
+  {"type": "text", "id": "terms_h", "x": 56, "y": 196, "width": 1888, "size": 22, "color": "#6741d9", "nowrap": true, "text": "Terms used on this board"},
+  {"type": "row", "id": "terms", "x": 56, "y": 240, "width": 1888, "gap": 60, "arrows": false, "color": "#6741d9", "titleSize": 20, "bodySize": 17, "cards": [
+    {"id": "t1", "title": "Gateway", "body": "The service that takes the card details and sends the payment on."},
+    {"id": "t2", "title": "Acquirer", "body": "The bank that takes card payments for the shop and pays the shop."},
+    {"id": "t3", "title": "Card network", "body": "The system, such as Visa or Mastercard, that routes a payment between banks."},
+    {"id": "t4", "title": "Issuer", "body": "The bank that issued the shopper's card. It decides yes or no."},
+    {"id": "t5", "title": "Capture", "body": "The shop's request to collect a payment that was approved."}]},
+  {"type": "rect", "id": "flow_band", "region": true, "x": 40, "y": 418, "width": 1920, "fit": ["flow_h", "flow", "legend_b"], "pad": 28, "color": "#1971c2", "fill": "#e7f5ff"},
+  {"type": "text", "id": "flow_h", "x": 56, "y": 434, "width": 1888, "size": 22, "color": "#1971c2", "nowrap": true, "text": "From the Pay click to the shop's account"},
+  {"type": "row", "id": "flow", "x": 56, "y": 500, "width": 1888, "cards": [
+    {"id": "c1", "title": "1. Click Pay", "body": ["Right now: Lucas's card details go from his browser to the gateway.", "Why: the shop's server never holds the card number."], "arrowLabel": "request goes to the banks"},
+    {"id": "c2", "title": "2. Approval", "value": "$100 held", "body": ["Right now: the issuer checks the balance and fraud rules, then says approved or declined.", "Why: only the issuer knows the balance. A hold is not a move."], "chip": {"text": "Opens in: the approval, step by step", "link": "card-payment-authorization"}, "arrowLabel": "shop ships the order"},
+    {"id": "c3", "title": "3. Capture", "value": "$100 to collect", "body": ["Right now: the shop asks the gateway to collect the approved $100.", "Why: the approval only reserved the money."], "chip": {"text": "Opens in: from capture to the shop's account", "link": "card-payment-settlement"}, "arrowLabel": "payments are batched"},
+    {"id": "c4", "title": "4. Banks settle", "value": "$100 debited", "body": ["Right now: the banks exchange the day's payments, and Lucas's bank posts the $100 debit.", "Why: this is when the money leaves Lucas's account."], "arrowLabel": "banks move the money"},
+    {"id": "c5", "title": "5. Payout", "value": "$97 to the shop", "body": ["Right now: the shop's balance goes to its bank account, after the $3 fee (made up).", "Why: the shop keeps the rest after the fee."]}
+  ]},
+  {"type": "text", "id": "legend_h", "below": "flow", "gap": 70, "x": 56, "width": 600, "size": 20, "color": "#243447", "text": "How to read the cards"},
+  {"type": "text", "id": "legend_b", "below": "legend_h", "gap": 8, "x": 56, "width": 1100, "size": 17, "color": "#243447", "text": "Arrows: the order of the steps. The value in each card is where the $100 is at that step.\nSteps 1 and 2 are approval; steps 3 to 5 are the money. Each chip opens the board for that part."},
+  {"type": "text", "id": "footer", "below": "legend_b", "gap": 100, "x": 40, "width": 1920, "size": 17, "color": "#5c677d", "text": "Draft. Invented data (Lucas, Casa do Cafe, $100, $3 fee) for illustration. A simplified model, not checked against a source; real providers differ."}
+]}
