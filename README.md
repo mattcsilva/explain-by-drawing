@@ -1,12 +1,21 @@
 # Explain by Drawing
 
-Ask a question and get an editable drawing with a short guide. The skill can create a diagram, update a board you already have, or walk you through an existing drawing. It uses the language of your question for both the labels and the explanation.
+Ask a question and get a visual explanation in the language and format you need. The skill can create a diagram, update a board you already have, or walk you through an existing drawing.
 
 ![A drawing that follows the word “cat” to a token ID and then to a vector](skills/explain-by-drawing/assets/examples/01-sequence.png)
 
-## Version 3
+## Choose a view that answers the question
 
-Start with a short drawing, expand it into a page when the reader needs the reasons behind each step, or build a linked lesson. The generators run offline and use only Node.js built-ins. They produce editable Excalidraw files and SVG previews. The optional PNG renderer uses a locally installed browser.
+Try asking about the same system in two ways.
+
+- “Why did the queue deliver the same message twice? Show the order of events here in chat.” A sequence diagram can show the service crashing between saving its work and acknowledging the message.
+- “When should the service reserve stock?” A flowchart can show where a duplicate takes a different path.
+
+See [both Mermaid diagrams](skills/explain-by-drawing/references/drawing-design.md). The agent can also draw objects changing over time, combine a diagram with a table, or use an interactive example when the environment supports it. You can specify the format or let the agent choose. An inline diagram can be the entire delivery.
+
+## Optional board generators in version 3
+
+Start with a short drawing, expand it into a page when the reader needs the reasons behind each step, or build a linked lesson. The generators run offline and use only Node.js built-ins. They produce editable Excalidraw files and SVG previews from one source. The agent can deliver either or both according to what you need to see and edit. The optional PNG renderer uses a locally installed browser.
 
 | Drawing | Example | Guide |
 |---|---|---|
@@ -21,7 +30,7 @@ Start with a short drawing, expand it into a page when the reader needs the reas
 
 1. [Download the current project ZIP](https://github.com/mattcsilva/explain-by-drawing/archive/refs/heads/main.zip) and extract it, or clone this repository.
 2. Copy the entire `skills/explain-by-drawing/` folder into a skills directory your agent reads. Keep the `SKILL.md`, license, references, scripts and examples together.
-3. Open the project in your agent. Give it a folder where it can save the drawing and try the prompt below.
+3. Open the project in your agent. For the file example below, give it a folder where it can save the drawing.
 
 > Why does a diagonal divide even a narrow rectangle into two equal areas? Show me with a drawing and a short guide. Save it as diagonal.svg.
 
@@ -38,6 +47,7 @@ This folder follows the Agent Skills format. In another compatible agent, use it
 
 | What you want to do | What you need |
 | --- | --- |
+| Explain inline with Mermaid | An agent that can write Mermaid. A compatible viewer displays the diagram. The source is editable and needs no project scripts. |
 | Create a standalone SVG | An agent that can read the skill and write the file. A browser or SVG viewer can display it. |
 | Edit an existing drawing | The current drawing and write access to that file. The agent asks for the original when it cannot locate it. |
 | Run the included layout generator | Node.js 18 or later. The generator works offline and uses only the standard library. |
@@ -79,7 +89,7 @@ To resume a lesson across chats, copy `optional/continuous-study/` alongside `ex
 
 ## Contributing
 
-For a drawing or activation issue, include the prompt, the agent and model you used, and what you expected to see. A small example with invented data makes it easier to reproduce the problem. To check a change to the generator, run the following command and inspect the affected drawing at reading size.
+To evaluate how the agent chooses a representation, try the [format selection scenarios](tests/format-selection.md). For a drawing or activation issue, include the prompt, the agent and model you used, and what you expected to see. A small example with invented data makes it easier to reproduce the problem. To check a change to the generator, run the following command and inspect the affected drawing at reading size.
 
 ```sh
 node skills/explain-by-drawing/scripts/verify.cjs

@@ -1,6 +1,44 @@
 # Drawing an explanation
 
-How a whole board is written (anatomy, followed value, text budget) is in [what a good board looks like](board-style.md). This guide covers space, color and review.
+## One example from multiple angles
+
+Suppose a queue delivers a reservation request named E7. The service saves a reservation, then crashes before acknowledging the delivery. In this example the queue retries unacknowledged messages. Let the reader's question determine which part to draw.
+
+**Why did the queue send E7 twice?** Show the gap between the database commit and the acknowledgment. Read time from top to bottom.
+
+```mermaid
+sequenceDiagram
+    participant Q as Queue
+    participant S as Stock service
+    participant D as Database
+    Q->>S: Deliver E7
+    S->>D: Record E7 and reserve one unit together
+    D-->>S: Committed
+    Note over S: Crash before acknowledging E7
+    Note over S: Restart
+    Q->>S: Deliver E7 again
+    S->>D: Try the same transaction
+    D-->>S: E7 already recorded, no change
+    S-->>Q: Acknowledge E7
+```
+
+**When should the service reserve stock?** Show the decision inside that transaction. Assume stock is available. The database enforces a unique message ID. The insert ignores a duplicate and reports whether it added a row.
+
+```mermaid
+flowchart TD
+    A["Begin transaction"] --> I["Try to record E7"]
+    I --> B{"New ID?"}
+    B -->|Yes| C["Reserve one unit"]
+    B -->|Already recorded| D["Keep the current stock"]
+    C --> E["Commit"]
+    D --> E
+    E --> F["Acknowledge E7"]
+```
+
+**What survived the crash?** Draw five units and move one into the reserved group. Cross out the running process while leaving the saved ID and the reservation visible. On retry, compare with a service that blindly repeats the change. One side has one reserved unit, the other has two. A pair of snapshots works on paper. A simulation can let the learner choose the crash point.
+
+Use just the view that answers the question. If the reader asks both why the retry happened and why it was safe, connect the two views at E7. Keep the example's scope clear. The unique ID and the stock change commit together, and the ID remains stored throughout the retry window. A failed transaction must recover before the service acknowledges success.
+
 
 ## Use space to express a relationship
 
@@ -10,7 +48,7 @@ Give the main path one reading direction. Give outgoing requests and returning r
 
 Identify roles in words as well as color. Give the question and the central parts the most visual weight. Keep any condition that changes the answer visible at reading size.
 
-The generator supplies four layouts with calculated spacing. Trace the proposed arrangement with the example before adapting it. In the paragraph-revision example, the four-step cycle shows a draft that still needs work. To explain when review ends, draw the decision at “Check the draft” with one path to revision and one to a finished draft. [Components](components.md) · [Lesson plan](lesson-plan-and-review.md) · [Worked examples](worked-examples.md)
+For editable boards, see [board style](board-style.md). The fixed generator supplies four layouts with calculated spacing. Trace the proposed arrangement with the example before adapting it. In the paragraph-revision example, the four-step cycle shows a draft that still needs work. To explain when review ends, draw the decision at “Check the draft” with one path to revision and one to a finished draft. [Components](components.md) · [Lesson plan](lesson-plan-and-review.md) · [Worked examples](worked-examples.md)
 
 ## Suggested visual settings
 

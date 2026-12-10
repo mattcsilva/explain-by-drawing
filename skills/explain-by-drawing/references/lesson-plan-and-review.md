@@ -22,18 +22,9 @@ If foundations compete for space with the main mechanism, put them on a supporti
 
 State the depth of the picture precisely. A comparison might illustrate the effect of context, for instance. Explain the attention calculation on a separate board if the reader asks how the model produces that effect.
 
-## Choose a layout
+## Choose a representation
 
-| Reader's question | Starting layout | What to show |
-|---|---|---|
-| How does this change form? | `sequence` | The same example at each stage and the operation between stages |
-| What happens on each attempt? | `cycle` | Feedback that changes the next attempt and a condition for exiting |
-| What changes between these cases? | `compare` | Comparable cases with a controlled difference |
-| Where does this happen or belong? | `regions` | Meaningful boundaries and the information that crosses them |
-| Which outcome follows from this condition? | Labeled fork, drawn directly or with the [free layout](free-layout.md) | The state being tested, the rule at the fork and the destination of each relevant outcome |
-| Why do these shapes or quantities correspond? | Annotated objects, aligned strips or axes, drawn directly | The shared reference, the correspondence and the visible feature that establishes the claim |
-
-The supplied region layout supports two regions with a round trip. The cycle layout supports four stages. Pick a manual layout or another format when the example requires a different structure.
+Sketch the relationship that answers the question. For an exchange, line up participants and trace the messages in time. For a decision, put the condition on the path it selects. For a transformation, show the same object at successive stages. For a geometric claim, mark the correspondence on the shapes. See [drawing decisions](drawing-design.md) and the [optional board layouts](components.md).
 
 Keep one question per board when that improves readability. To expand an overview, name the part being opened, carry in its input, show the operation at a finer scale, then carry its output back. Use the same label on the overview and detail and give a return cue that works in the delivered format (a matching panel label, a frame name or a file link). Place any prerequisite before the first step that uses it.
 
@@ -58,4 +49,4 @@ When either review reveals a problem, fix the cause and render again. A dense se
 | Several conditions crowd the footer | Move each condition closer to its part or give limits a supporting board. |
 | Regenerating would erase annotations | Generate into a new directory, then reconcile the changes with the current board. |
 
-Deliver the board with a brief reading path. Add the reasons and conditions the picture leaves implicit. Record evidence of understanding only when the reader has supplied it.
+Include a brief reading path when appropriate to the requested format. Add the reasons and conditions the picture leaves implicit. Record evidence of understanding only when the reader has supplied it.

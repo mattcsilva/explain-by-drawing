@@ -1,10 +1,30 @@
 # Reusable drawing components
 
+Use these tools when their layouts fit the drawing. Each run produces Excalidraw and SVG from one specification. Keep intermediate files in the working directory and deliver the requested outputs. For example, a user who only needs SVG can receive that file alone. Include all linked targets needed in the delivered format.
+
+| Reader needs | Start here | Generator |
+|---|---|---|
+| A short transformation, cycle, comparison or exchange | [Fixed examples](worked-examples.md) | `scripts/draw.cjs` |
+| A few steps with short explanations | [Compact example](../assets/compact/variable-compact.json) | `scripts/layout.cjs` |
+| A page with a question, terms, a flow, table, bars or reasons for each step | [Board forms](board-forms.md) and [page specs](../assets/page/) | `scripts/layout.cjs` |
+| A custom fork, loop or arrangement | [Free layout](free-layout.md) | `scripts/layout.cjs` |
+| An overview and navigable details | [Linked series](linked-series.md) and [payment specs](../assets/series/) | `scripts/series.cjs` |
+
+Resolve scripts and examples relative to the skill directory. Work in the authorized project directory. Adapt a copy of a matching JSON example. Replace the sample content, names and links. Remove unused blocks. Set the language explicitly and consult the [field reference](free-layout.md) for layout specs. Keep the source spec when future revisions are likely.
+
+Run the selected script with Node.js 18 or later, the input JSON and a fresh output directory. For a series, pass a directory of named layout specs as input. Read warnings, shorten labels or split crowded boards, then regenerate. Use the [style guide](board-style.md) to check readability.
+
+For a trusted SVG, `node scripts/render.cjs INPUT.svg NEW.png` makes an optional image for inspection with a supported browser. Inspect at reading size and keep the SVG for navigation.
+
+Keep linked previews together and run `node scripts/check-series.cjs OUTPUT` after moving them. Trace the route from the map into a detail and back in both formats. The checker tests file targets and anchor agreement. A person still needs to assess reading order and meaning. For a complex lesson, use the [reader test](reader-test.md). If the environment already authorizes delegation, the [helper brief](helper-brief.md) describes how to share the task. A worker with no delegation authority completes its own checks.
+
+## Fixed layouts in draw.cjs
+
 The generator takes a JSON lesson plan and writes an SVG preview, an editable Excalidraw board and a geometry report. It runs offline with the Node.js 18+ standard library. [Generator](../scripts/draw.cjs)
 
 The four layouts cover two to four stages, one four-stage loop, and two cases or regions. For a subject with more parts, a fork or loop that must be drawn, or boards that link to each other, use the [free layout](free-layout.md).
 
-## Generate and review a board
+### Generate and review a fixed layout
 
 1. Choose a worked example with the same relationship you intend to explain. [Worked examples](worked-examples.md)
 2. Copy its JSON file into your workspace. Replace the question, terms, example and relationships. Check each claim against the new subject.

@@ -1,5 +1,7 @@
 # What a good board looks like
 
+Apply these suggestions when composing a board with the bundled layouts. For other drawings, follow the conventions of the chosen medium.
+
 A good board is read in one pass: the reader sees the question, follows one concrete example through every part, and leaves knowing what the picture explains and where it stops being true. It has more text than a diagram of labels, but every line earns its place.
 
 Example to open next to this guide: [05-trace-pt.png](../assets/examples/05-trace-pt.png) (spec: [05-trace-pt.json](../assets/examples/05-trace-pt.json)). The data is invented.
@@ -9,7 +11,7 @@ Example to open next to this guide: [05-trace-pt.png](../assets/examples/05-trac
 - **Compact board** (`draw.cjs` layouts, `layout.cjs` rows): a picture with 2 to 6 cards and labeled arrows. Use it when the question is "what moves where" and a reader can take it in at a glance.
 - **Page board** (`layout.cjs` page blocks): a question, an intro, a term grid, a body, a limit and sources. Use it when each step needs a reason, when the reader needs terms explained, or when facts must be traceable.
 
-**How to choose: count.** Count the steps or items and the terms a beginner does not know.
+Use these counts as rough sizing hints once you have chosen a board. Let readability guide the final choice.
 
 | Steps or items | New terms | Board |
 |---|---|---|
@@ -17,7 +19,7 @@ Example to open next to this guide: [05-trace-pt.png](../assets/examples/05-trac
 | 5 or more, or several ideas | 4 or more | Page board |
 | More than fits in 3300 units | any | Series: a map and detail boards |
 
-In a comparison, count the criteria (the rows of the table) as the steps. A comparison with 4 or more terms or more than 4 criteria is a page board.
+In a comparison, count the criteria (the rows of the table) as the steps. Consider a page board when several terms or criteria need explanation.
 
 When two rows disagree, take the smaller board. A one-sentence question ("what does 404 mean?") with 4 steps is a compact board, even for a reader with no context: a page of 440 words answers it too slowly.
 
