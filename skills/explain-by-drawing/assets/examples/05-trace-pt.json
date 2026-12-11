@@ -1,0 +1,55 @@
+{
+  "layout": "sequence",
+  "language": "pt-BR",
+  "question": "Como um pedido de foto vira uma miniatura pronta?",
+  "example": "o upload upload-1 (4 MB) segue por quatro etapas até o status virar ready. IDs e tamanhos são inventados.",
+  "nodes": [
+    {
+      "id": "api",
+      "title": "API de upload",
+      "color": "blue",
+      "value": "upload-1\n4 MB",
+      "body": "Guarda o original e responde na hora. A miniatura ainda não existe."
+    },
+    {
+      "id": "queue",
+      "title": "Fila de trabalhos",
+      "color": "blue",
+      "value": "job: miniatura\nde upload-1",
+      "body": "Guarda 1 trabalho por foto até um worker ficar livre."
+    },
+    {
+      "id": "worker",
+      "title": "Worker",
+      "color": "blue",
+      "value": "200 px de largura",
+      "body": "Lê o original, redimensiona e grava a miniatura. Se falhar, volta à fila."
+    },
+    {
+      "id": "ready",
+      "title": "Status da foto",
+      "color": "green",
+      "value": "status: ready",
+      "body": "Só vira ready depois que a miniatura foi gravada."
+    }
+  ],
+  "links": [
+    {
+      "from": "api",
+      "to": "queue",
+      "label": "enfileira\n1 trabalho"
+    },
+    {
+      "from": "queue",
+      "to": "worker",
+      "label": "entrega\no trabalho"
+    },
+    {
+      "from": "worker",
+      "to": "ready",
+      "label": "grava e\natualiza"
+    }
+  ],
+  "takeaway": "A foto é salva primeiro; a miniatura é trabalho de fundo. Por isso o status começa em pending e só vira ready no fim.",
+  "limit": "Com 3 falhas seguidas o trabalho sai da fila e a foto fica pending (não aparece aqui). Dados e limites do exemplo são inventados."
+}

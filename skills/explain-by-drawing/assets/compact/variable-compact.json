@@ -1,0 +1,137 @@
+{
+  "name": "variable-compact",
+  "width": 1600,
+  "language": "en",
+  "elements": [
+    {
+      "type": "text",
+      "id": "title",
+      "x": 40,
+      "y": 36,
+      "width": 1520,
+      "size": 34,
+      "color": "#243447",
+      "text": "What is a variable in programming?"
+    },
+    {
+      "type": "text",
+      "id": "lead",
+      "below": "title",
+      "gap": 12,
+      "x": 40,
+      "width": 1520,
+      "size": 20,
+      "color": "#243447",
+      "text": "A variable is a named box that holds one value. The name stays the same; the value can change."
+    },
+    {
+      "type": "text",
+      "id": "example",
+      "below": "lead",
+      "gap": 8,
+      "x": 40,
+      "width": 1520,
+      "size": 17,
+      "color": "#5c677d",
+      "text": "Followed example (invented): a game keeps a score. The box is named score and starts at 10."
+    },
+    {
+      "type": "row",
+      "id": "steps",
+      "x": 40,
+      "width": 1520,
+      "cards": [
+        {
+          "id": "c1",
+          "title": "1. Name it",
+          "value": "score",
+          "body": [
+            "Right now: the program has a name for a box.",
+            "Why: the code finds the box by its name, not by a number."
+          ],
+          "arrowLabel": "store a value"
+        },
+        {
+          "id": "c2",
+          "title": "2. Store",
+          "value": "score = 10",
+          "body": [
+            "Right now: the box holds 10.",
+            "Why: the code can use 10 later without typing it again."
+          ],
+          "arrowLabel": "the game changes"
+        },
+        {
+          "id": "c3",
+          "title": "3. Change",
+          "value": "score = 15",
+          "body": [
+            "Right now: the old 10 is replaced by 15. The name is the same.",
+            "Why: the value can change while the program runs."
+          ],
+          "arrowLabel": "then read it"
+        },
+        {
+          "id": "c4",
+          "title": "4. Read",
+          "value": "shows 15",
+          "body": [
+            "Right now: print(score) shows 15, the last value stored.",
+            "Why: reading does not change the box."
+          ]
+        }
+      ],
+      "y": 180
+    },
+    {
+      "type": "rect",
+      "id": "limit_band",
+      "region": true,
+      "x": 40,
+      "width": 1520,
+      "fit": [
+        "limit_h",
+        "limit_t"
+      ],
+      "pad": 24,
+      "color": "#e8590c",
+      "fill": "#fff4e6",
+      "below": "steps",
+      "gap": 40
+    },
+    {
+      "type": "text",
+      "id": "limit_h",
+      "x": 56,
+      "width": 1488,
+      "size": 22,
+      "color": "#9c5700",
+      "nowrap": true,
+      "text": "Where the example stops being true",
+      "below": "steps",
+      "gap": 64
+    },
+    {
+      "type": "text",
+      "id": "limit_t",
+      "below": "limit_h",
+      "gap": 10,
+      "x": 56,
+      "width": 1488,
+      "size": 20,
+      "color": "#243447",
+      "text": "In most languages a variable holds one value at a time.\nIn code, = means store this value, not is equal to."
+    },
+    {
+      "type": "text",
+      "id": "footer",
+      "x": 40,
+      "width": 1520,
+      "size": 17,
+      "color": "#5c677d",
+      "text": "Draft for a beginner. Invented data, for illustration only.",
+      "below": "limit_t",
+      "gap": 60
+    }
+  ]
+}

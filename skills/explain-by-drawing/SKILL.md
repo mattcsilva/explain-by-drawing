@@ -1,52 +1,54 @@
 ---
 name: explain-by-drawing
-description: "Use when someone asks for a drawing or diagram to explain a concept, show how something works, or show why a result is true. Requests include 'draw how it works', 'desenha pra eu entender' and 'mostre isso em um esquema'. Create an editable drawing with a short reading guide, or expand part of an existing board when the learner asks for more detail. Supports standalone SVG and Excalidraw in Obsidian."
+description: "Teach through drawings and explanations that refer to what the learner can see. Use when someone asks for a visual explanation, a diagram, an update to a drawing or a walkthrough of an existing visual. Requests include 'draw how it works', 'desenha pra eu entender' and 'mostre isso em um esquema'. Choose from Mermaid flowcharts and sequence diagrams, annotated drawings, editable boards or interactive demonstrations. Skip requests for text alone."
 ---
 
 # Explain by Drawing
 
-Use a drawing to help the learner locate something, follow a change or predict a consequence. Include a short reading guide with each drawing you create or update. Respect the user's choice of format. When the format is open and an Obsidian integration is already available, prefer an editable Excalidraw board.
+Teach the answer through a drawing and words that help the learner read it. Show the relationship in the drawing. Explain what to notice and why it matters to the learner's question. Honor the requested format, language, destination and depth. Prioritize accuracy, explanatory power, legibility and usability. When alternatives serve the reader equally well, choose the one that takes less work to produce and maintain.
 
-## Identify the requested result and check feasibility
+## Understand the task
 
-Start with the learner's current question and what they expect to receive. Use the conversation to distinguish a new drawing, a change to a particular board, or a walkthrough of an existing drawing. Honor any specified format, file and destination. When returning to a board, reuse the names and positions from the relevant part. Keep a single-question explanation focused.
+Distinguish creating a visual, editing one and walking through an existing one. For a walkthrough, read the drawing and refer to its marks. For an edit, locate the original, preserve its format and annotations unless asked to change them, and keep a recoverable copy. Reconcile recent edits before saving.
 
-Before composing, check only what this delivery needs, using the files, permissions and tools already available. For a new SVG, a way to write the file at the requested destination is enough to start. For a walkthrough, read the drawing. For an edit, locate and read the current board, confirm you can save changes to it, and preserve its annotations. For work directly in Obsidian, check the [local integration](references/obsidian-excalidraw.md).
+Check only the capabilities needed for the requested result. Proceed when feasible. If a tool is unavailable, try another route that meets the request. Ask only for missing essentials. Explain blockers and ask before substituting a different explicit format, file or destination.
 
-When the request is clear and feasible, proceed directly. If a tool is unavailable, use another available route that meets the request. If a required input is still missing after checking the available context, ask for that item. If the requested result is out of reach, explain the blocker and offer the closest feasible alternative. Ask before changing an explicitly requested file, format or destination.
+## Choose the representation
 
-Use familiar words, short sentences and one idea per block. Lead with the idea that answers the question. Show the input, what acts on it and the result. Explain conditions that change the result. When storage or execution is central to the question, identify where actions happen, who controls them and what survives an interruption. Verify specialized, changing or consequential claims against appropriate sources.
+Follow one concrete example. Decide what the reader must be able to point to, trace, compare or change. Use any suitable diagram convention or available tool. These examples are starting points.
 
-## Teach prerequisites in reading order
+| What matters | A possible way to show it |
+|---|---|
+| Which path follows a decision? | A flowchart with a question at the fork and conditions on the outgoing paths. Mermaid `flowchart` works well inline. |
+| Who sends what, and when? | A sequence diagram with one lifeline per participant. Use Mermaid `sequenceDiagram` for calls, replies, waits, retries or concurrent work. |
+| Which changes are allowed? | A state diagram with events on transitions, such as Mermaid `stateDiagram-v2`. |
+| What belongs where? | A map with boundaries, a component diagram or an entity relationship diagram. |
+| What actually changes? | Draw the objects, values or geometry before and after. Keep identities and positions recognizable. Use aligned marks or a table for quantities. |
+| What if one condition changes? | Compare two static cases or let the reader vary the condition if interaction helps and the destination supports it. |
 
-Before drawing, identify what the learner must know to follow each transition. For every essential new term, abbreviation or symbol, give its technical name, a plain definition, its role here and a concrete example at first use. If the definition contains another unfamiliar concept, teach that prerequisite first. Respect an explicit request to skip a foundation.
+Choose the delivery separately. A sequence diagram can live in Markdown, on an editable canvas or inside a larger lesson. Use inline Mermaid when it communicates the relationship well in the destination. Its source is already editable. Consider SVG for precise geometry, Excalidraw for moving objects by hand, or an interactive view for exploring behavior.
 
-Apply this to the diagram itself. Put a short explanation next to the relevant part. In a calculation, identify the inputs, units, operation and meaning of the result. Mark invented values, assumptions and simplifications. When a prerequisite needs its own board, show when to read it and where to return. A glossary helps with later lookup. A past mention of a term, a compliment or silence provides no evidence that the learner can apply it.
+Use one view when it answers the question. Combine views when they explain different things, such as message order and the contents of a cache. Reuse names and IDs across views. On follow-up, keep recognizable elements and change the representation if the new question calls for it.
 
-## Plan and compose the drawing
+## Compose and teach
 
-Use the [lesson plan](references/lesson-plan-and-review.md) to prepare the question, answer, example, prerequisites, transitions and scope of each new board. Do this as authoring work. A learner should be able to receive the lesson without first completing a questionnaire.
-
-Choose the arrangement by finishing this sentence for yourself: “The reader can tell ___ by looking at ___.” Draw the evidence the answer depends on. Use boundaries for location, stages for a transformation, or aligned marks on a common scale for a change in quantity. For a claim about shape, draw the objects and mark the correspondence that explains it. For a choice or loop exit, put the deciding question at the fork and label each relevant path through to its outcome. For a comparison, keep the reference case visible and change one condition.
-
-Trace the example on a quick sketch before choosing a tool. When a [worked example](references/worked-examples.md) fits every essential relationship, adapt its input and use the [layout generator](references/components.md) for an SVG preview and editable Excalidraw file. If the template hides a decision, a physical shape or a quantity the reader needs to see, compose that part directly in the requested drawing format. With limited tools, a few labeled editable shapes or paths can carry the same explanation.
-
-For a request for depth, locate the first box or arrow whose label names an operation the learner still needs explained. Open that exact part in an inset or a linked board. Carry its label and the same example into the detail, show the intermediate change, then point back to where its result is used. Repeat for the other dependencies the question actually asks about. Stop once the learner can trace the answer at the requested depth. A single picture can be enough.
-
-Follow the [drawing design guide](references/drawing-design.md) for reading order, labels and visual review.
-
-## Teach with the board
-
-Guide the learner through the example in reading order. Match the learner's language in the explanation, diagram labels and generator captions. Use the accompanying text for reasons and conditions the drawing leaves implicit. In a conversation, evolve the same board as the question changes. Keep recognizable pieces in corresponding positions across stages.
-
-Where helpful, vary one condition and ask for a prediction, such as what happens to a remote test when the network connection drops. A learner who asks for the full explanation can read it directly. When using an analogy, identify what corresponds to the real mechanism and where the analogy stops.
+- Put the explanation where the reader encounters the evidence, as an annotation on the drawing or prose next to it. Refer to a specific arrow, value, position or change and explain its consequence. For example, if a queue timeline shows “saved” before a crash and “acknowledged” never happens, explain why the queue delivers the same message again even though the first save succeeded. A title that names the topic leaves that question open.
+- Lead with the answer. Match the learner's language in labels, captions and explanations. At first use, give each essential term a plain meaning, role and concrete example. Teach its prerequisites first, respecting any requested omissions. For calculations show inputs, units, operation and meaning. For analogies show the correspondence and its limits.
+- Draw the evidence. Mark corresponding parts on shapes, put conditions on branches, show where a loop exits, or track a value through a transformation. When execution or storage matters, show where it happens, who controls it and what survives interruption.
+- Use fictional data for illustrations when none is supplied. Label assumptions, simplifications and limits. Verify specialized, changing or consequential claims against appropriate sources.
+- For depth, open the exact operation that needs explanation. Carry the example into that detail, show the intermediate change and point back to where its result is used. Keep the route readable. Invite a prediction when useful. Provide the full explanation directly when requested.
 
 ## Review and deliver
 
-1. Cover the reading guide and trace the example on the drawing. Point to what establishes the answer. Follow each relevant alternative to its result and, for a detail view, back to the named step. If a necessary link exists only in prose, add the missing mark, intermediate state or path. Check the facts and the conclusion under the conditions shown.
-2. Inspect the rendered board at reading size. Check text clipping, arrow direction, labels, contrast, margins and the footer. Correct the drawing and regenerate affected previews.
-3. Preserve the editable original and the user's annotations. Before changing an existing board, read its current version, preserve a recoverable copy and reconcile recent edits. Use a fresh directory when running the generator.
-4. Deliver the requested result and a brief indication of where to resume. For a new or updated drawing, confirm the saved output at its destination and provide the editable file or board link. Describe which preview or application view you inspected. If rendering was unavailable, state that visual review is still pending.
+1. Trace the example through the drawing and its explanation. Can the reader point to the evidence for the answer? Do the nearby words explain how that evidence leads to the result? Repair whichever part leaves the reader guessing. Check relevant alternatives and failure paths.
+2. Inspect at reading size when possible. Check labels, arrows, contrast, clipping and reading order. Check Mermaid syntax and participants. Exercise interactive controls and verify resulting states. Report relevant verification limits accurately when the response format permits.
+3. Deliver the drawing and its explanation together. An annotated board or an inline diagram with accompanying prose can be the whole lesson. With several views, guide the reader from the relevant detail in one to the next. When the lesson lives in a file, point the reply to its starting place. Honor explicit requests for source alone or a drawing without commentary. Add another format only for a concrete viewing or editing need. Verify saved destinations, assets and navigation.
+4. Avoid duplicate work. Reuse one source for related exports. Let tools generate repetitive geometry or serialization and inspect their results. Keep intermediate exports out of the answer unless needed. Preserve visual review even when generation is automated.
+
+## Consult only relevant references
+
+- [Drawing decisions](references/drawing-design.md) shows different views of the same example. For complex lessons, see the [lesson plan](references/lesson-plan-and-review.md) and, when useful, [evidence tags](references/evidence-tags.md).
+- [Optional board generators](references/components.md) produce Excalidraw and SVG together. Their templates and limits apply only to those tools. For work directly in Obsidian, see the [integration guide](references/obsidian-excalidraw.md).
 
 ## Optional study memory
 

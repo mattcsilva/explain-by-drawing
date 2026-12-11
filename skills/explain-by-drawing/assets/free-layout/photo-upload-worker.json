@@ -1,0 +1,56 @@
+{
+  "name": "photo-upload-worker",
+  "width": 1440,
+  "elements": [
+    {"type": "text", "id": "crumb_t", "x": 56, "y": 36, "width": 172, "size": 17, "color": "#1971c2", "nowrap": true, "link": "photo-upload-map", "text": "Back to the map"},
+    {"type": "rect", "id": "crumb", "around": "crumb_t", "pad": 10, "color": "#1971c2", "fill": "#e7f5ff", "link": "photo-upload-map"},
+    {"type": "text", "id": "title", "x": 40, "y": 94, "width": 1360, "size": 34, "color": "#243447", "text": "What happens when the worker fails?"},
+    {"type": "text", "id": "lead", "below": "title", "gap": 12, "x": 40, "width": 1360, "size": 20, "color": "#243447", "text": "A failed job is tried again. After 3 failed tries, it waits in the dead-letter queue."},
+
+    {"type": "rect", "id": "terms_band", "region": true, "x": 40, "y": 200, "width": 1360, "fit": ["terms_h", "t1_d", "t2_d"], "pad": 30, "color": "#6741d9", "fill": "#f3f0ff"},
+    {"type": "text", "id": "terms_h", "x": 56, "y": 216, "width": 1328, "size": 22, "color": "#6741d9", "nowrap": true, "text": "Terms used on this board"},
+    {"type": "rect", "id": "t1", "x": 56, "y": 260, "width": 640, "fit": ["t1_n", "t1_d"], "pad": 14, "color": "#6741d9", "fill": "#ffffff", "group": "terms"},
+    {"type": "text", "id": "t1_n", "x": 72, "y": 274, "width": 608, "size": 20, "color": "#6741d9", "nowrap": true, "text": "Retry"},
+    {"type": "text", "id": "t1_d", "below": "t1_n", "gap": 8, "x": 72, "width": 608, "size": 17, "color": "#243447", "text": "Another try of the same job, after it returns to the queue."},
+    {"type": "rect", "id": "t2", "x": 744, "y": 260, "width": 640, "fit": ["t2_n", "t2_d"], "pad": 14, "color": "#6741d9", "fill": "#ffffff", "group": "terms"},
+    {"type": "text", "id": "t2_n", "x": 760, "y": 274, "width": 608, "size": 20, "color": "#6741d9", "nowrap": true, "text": "Dead-letter queue"},
+    {"type": "text", "id": "t2_d", "below": "t2_n", "gap": 8, "x": 760, "width": 608, "size": 17, "color": "#243447", "text": "A separate queue for jobs that keep failing. A job goes there after 3 failed tries."},
+
+    {"type": "rect", "id": "tries_band", "region": true, "x": 40, "y": 415, "width": 1360, "fit": ["tries_h", "try1_o", "try2_o", "try3_o", "dlq_n"], "pad": 30, "color": "#1971c2", "fill": "#e7f5ff"},
+    {"type": "text", "id": "tries_h", "x": 56, "y": 431, "width": 1328, "size": 22, "color": "#1971c2", "nowrap": true, "text": "One job, three tries (example: upload-1)"},
+    {"type": "text", "id": "gap1_t", "x": 235, "y": 497, "width": 290, "size": 17, "color": "#9c5700", "nowrap": true, "text": "Failed: back to the queue"},
+    {"type": "text", "id": "gap2_t", "x": 575, "y": 497, "width": 290, "size": 17, "color": "#9c5700", "nowrap": true, "text": "Failed: back to the queue"},
+    {"type": "text", "id": "gap3_t", "x": 952, "y": 497, "width": 240, "size": 17, "color": "#9c5700", "nowrap": true, "text": "After 3 failed tries"},
+
+    {"type": "rect", "id": "try1", "x": 56, "y": 525, "width": 272, "fit": ["try1_h", "try1_b", "try1_f", "try1_o"], "pad": 16, "color": "#1971c2", "fill": "#ffffff", "group": "tries"},
+    {"type": "text", "id": "try1_h", "x": 72, "y": 539, "width": 240, "size": 20, "color": "#1971c2", "nowrap": true, "text": "Try 1"},
+    {"type": "text", "id": "try1_b", "below": "try1_h", "gap": 8, "x": 72, "width": 240, "size": 17, "color": "#243447", "text": "Right now: takes the job and tries to make the thumbnail."},
+    {"type": "text", "id": "try1_f", "below": "try1_b", "gap": 10, "x": 72, "width": 240, "size": 17, "color": "#243447", "text": "If it fails: the job returns to the queue."},
+    {"type": "text", "id": "try1_o", "below": "try1_f", "gap": 10, "x": 72, "width": 240, "size": 17, "color": "#243447", "text": "If it works: the photo is marked ready."},
+    {"type": "rect", "id": "try2", "x": 408, "y": 525, "width": 272, "fit": ["try2_h", "try2_b", "try2_f", "try2_o"], "pad": 16, "color": "#1971c2", "fill": "#ffffff", "group": "tries"},
+    {"type": "text", "id": "try2_h", "x": 424, "y": 539, "width": 240, "size": 20, "color": "#1971c2", "nowrap": true, "text": "Try 2"},
+    {"type": "text", "id": "try2_b", "below": "try2_h", "gap": 8, "x": 424, "width": 240, "size": 17, "color": "#243447", "text": "Right now: the same job is tried again."},
+    {"type": "text", "id": "try2_f", "below": "try2_b", "gap": 10, "x": 424, "width": 240, "size": 17, "color": "#243447", "text": "If it fails: the job returns to the queue."},
+    {"type": "text", "id": "try2_o", "below": "try2_f", "gap": 10, "x": 424, "width": 240, "size": 17, "color": "#243447", "text": "If it works: the photo is marked ready."},
+    {"type": "rect", "id": "try3", "x": 760, "y": 525, "width": 272, "fit": ["try3_h", "try3_b", "try3_f", "try3_o"], "pad": 16, "color": "#1971c2", "fill": "#ffffff", "group": "tries"},
+    {"type": "text", "id": "try3_h", "x": 776, "y": 539, "width": 240, "size": 20, "color": "#1971c2", "nowrap": true, "text": "Try 3"},
+    {"type": "text", "id": "try3_b", "below": "try3_h", "gap": 8, "x": 776, "width": 240, "size": 17, "color": "#243447", "text": "Right now: the last try before the dead-letter queue."},
+    {"type": "text", "id": "try3_f", "below": "try3_b", "gap": 10, "x": 776, "width": 240, "size": 17, "color": "#243447", "text": "If it fails: the job goes to the dead-letter queue."},
+    {"type": "text", "id": "try3_o", "below": "try3_f", "gap": 10, "x": 776, "width": 240, "size": 17, "color": "#243447", "text": "If it works: the photo is marked ready."},
+    {"type": "rect", "id": "dlq", "x": 1112, "y": 525, "width": 272, "fit": ["dlq_h", "dlq_b", "dlq_c", "dlq_n"], "pad": 16, "color": "#9c5700", "fill": "#fff4e6", "group": "tries"},
+    {"type": "text", "id": "dlq_h", "x": 1128, "y": 539, "width": 240, "size": 20, "color": "#9c5700", "nowrap": true, "text": "Dead-letter queue"},
+    {"type": "text", "id": "dlq_b", "below": "dlq_h", "gap": 8, "x": 1128, "width": 240, "size": 17, "color": "#243447", "text": "Right now: after 3 failed tries the job waits here, and the photo stays pending."},
+    {"type": "text", "id": "dlq_c", "below": "dlq_b", "gap": 10, "x": 1128, "width": 240, "size": 17, "color": "#243447", "text": "Checked by: a person on call, by hand."},
+    {"type": "text", "id": "dlq_n", "below": "dlq_c", "gap": 10, "x": 1128, "width": 240, "size": 17, "color": "#243447", "text": "How often: Not recorded."},
+    {"type": "arrow", "id": "go12", "points": [[340, 671], [396, 671]], "color": "#5c677d"},
+    {"type": "arrow", "id": "go23", "points": [[692, 671], [748, 671]], "color": "#5c677d"},
+    {"type": "arrow", "id": "go3d", "points": [[1044, 671], [1100, 671]], "color": "#9c5700"},
+
+    {"type": "rect", "id": "notes_band", "region": true, "x": 40, "y": 855, "width": 1360, "fit": ["notes_h", "notes_1", "notes_2"], "pad": 28, "color": "#9c5700", "fill": "#fff4e6"},
+    {"type": "text", "id": "notes_h", "x": 56, "y": 871, "width": 1328, "size": 22, "color": "#9c5700", "nowrap": true, "text": "Not recorded, and configured"},
+    {"type": "text", "id": "notes_1", "below": "notes_h", "gap": 8, "x": 56, "width": 1328, "size": 17, "color": "#243447", "text": "Not recorded: the wait between tries, and how often a person on call checks the dead-letter queue."},
+    {"type": "text", "id": "notes_2", "below": "notes_1", "gap": 8, "x": 56, "width": 1328, "size": 17, "color": "#243447", "text": "Configured: the number of retries. This example uses 3 tries."},
+
+    {"type": "text", "id": "footer", "x": 40, "y": 1015, "width": 1360, "size": 17, "color": "#5c677d", "text": "Draft for review. Invented data, for illustration only."}
+  ]
+}

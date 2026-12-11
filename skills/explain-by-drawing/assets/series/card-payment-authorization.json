@@ -1,0 +1,120 @@
+{
+ "name": "card-payment-authorization",
+ "width": 1440,
+ "language": "en",
+ "elements": [
+  {
+   "type": "header",
+   "title": "What happens between the Pay click and the approval?",
+   "tags": "Made up: Lucas, Casa do Cafe, the $100 order. A simplified model: real gateways and banks differ in the details.",
+   "intro": "Lucas's card details never go to the shop's server. They go straight to a gateway, which swaps them for a token and asks the banks to approve $100. The answer takes seconds. Approval only holds the money: nothing moves yet. Followed example: Lucas, a $100 order, Casa do Cafe.",
+   "chips": [
+    {
+     "text": "Back to: the map",
+     "link": "card-payment-map"
+    },
+    {
+     "text": "Opens in: what happens after the approval",
+     "link": "card-payment-settlement"
+    }
+   ]
+  },
+  {
+   "type": "terms",
+   "cols": 3,
+   "items": [
+    {
+     "term": "Gateway",
+     "text": "The service that takes the card details and sends the payment on. The shop talks to it, not to the banks."
+    },
+    {
+     "term": "Token",
+     "text": "A code that stands for the card inside this shop's account. The real card number is kept by the gateway."
+    },
+    {
+     "term": "Acquirer",
+     "text": "The bank that takes card payments for the shop. It sends the request into the card network."
+    },
+    {
+     "term": "Card network",
+     "text": "The system, such as Visa or Mastercard, that finds the bank that issued the card."
+    },
+    {
+     "term": "Issuer",
+     "text": "The bank that issued the shopper's card. It decides approved or declined."
+    },
+    {
+     "term": "Authorization",
+     "text": "The bank's yes or no for an amount. It reserves the money on the card; it does not move it."
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "title": "ON THE PAYMENT SIDE",
+   "cols": 3,
+   "items": [
+    {
+     "title": "Click Pay",
+     "body": [
+      "What: Lucas clicks Pay. The card form, served by the gateway, sends the card number, expiry and security code straight to the gateway.",
+      "Why: the shop's server never holds the full card number, so fewer systems must be secured."
+     ]
+    },
+    {
+     "title": "Token",
+     "body": [
+      "What: the gateway returns a token. The shop's server sends the $100 order and the token to the gateway.",
+      "Why: the shop can charge the card later without keeping the card number."
+     ]
+    },
+    {
+     "title": "Authorization request",
+     "body": [
+      "What: the gateway sends a request to the acquirer to approve $100.",
+      "Why: the shop does not talk to Lucas's bank directly."
+     ]
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "title": "BETWEEN THE BANKS",
+   "cols": 3,
+   "items": [
+    {
+     "title": "Card network",
+     "body": [
+      "What: the acquirer sends the request through the card network, which finds Lucas's issuer.",
+      "Why: the network knows which bank issued each card."
+     ]
+    },
+    {
+     "title": "Issuer decides",
+     "body": [
+      "What: Lucas's bank checks the balance, the limit and the fraud rules. If all is fine, it approves and holds $100.",
+      "Why: only the issuer knows the balance. A hold is not a payment yet."
+     ]
+    },
+    {
+     "title": "Answer back",
+     "body": [
+      "What: the answer goes back along the same path. The page shows 'Thank you' or 'Declined'.",
+      "Why: Lucas waits on this answer, so it must come in seconds."
+     ]
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "kind": "limit",
+   "title": "Where this example stops being true",
+   "text": "Some cards ask for an extra check, such as a one-time code from the bank, before the answer. This board follows the simplest case: one card, one request, one answer."
+  },
+  {
+   "type": "footer",
+   "legend": "The amber chips open the other boards.",
+   "note": "Made up: Lucas, Casa do Cafe, $100. Not checked against a source; the steps are a simplified model."
+  }
+ ]
+}

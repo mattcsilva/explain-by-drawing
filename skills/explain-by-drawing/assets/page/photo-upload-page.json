@@ -1,0 +1,32 @@
+{
+  "name": "photo-upload-page",
+  "width": 1440,
+  "language": "en",
+  "elements": [
+    { "type": "header",
+      "title": "What happens to a photo between the tap and the album?",
+      "tags": "A made-up example to teach the idea. The numbers (4 MB, 1 MB, 10 s) are illustrative; real apps choose their own.",
+      "intro": "The phone does not send the photo as it is. It shrinks it, sends it in one request, and the server checks it before storing it. Followed example: the photo beach.jpg, 4 MB, picked by a user called Ana (an invented name).",
+      "chips": [ { "text": "Opens in: what the server checks in a photo", "link": "photo-checks" } ] },
+    { "type": "terms", "cols": 3, "items": [
+      { "term": "upload", "text": "Sending a file from the phone to a server over the network." },
+      { "term": "compression", "text": "Making a file smaller by dropping detail the eye hardly notices." },
+      { "term": "thumbnail", "text": "A tiny copy of the photo that the album shows in its grid." } ] },
+    { "type": "flow", "title": "ON THE PHONE", "cols": 3, "items": [
+      { "title": "Pick", "body": ["What: Ana taps beach.jpg, 4 MB.", "Why: the app only sees the file the user chose."] },
+      { "title": "Shrink", "body": ["What: the app compresses it to about 1 MB.", "Why: a smaller file uploads faster and costs less mobile data."] },
+      { "title": "Send", "body": ["What: one request carries the 1 MB file and Ana's login.", "Why: the login tells the server whose album it is."] } ] },
+    { "type": "flow", "title": "ON THE SERVER", "cols": 2, "items": [
+      { "title": "Check", "body": ["What: the server confirms it is an image and under 10 MB.", "Why: it must not store a file that is not a photo."] },
+      { "title": "Store", "body": ["What: it saves beach.jpg and a thumbnail in Ana's album.", "Why: the grid loads the small copy, not the full photo."], "chip": { "text": "A second copy is kept in another data center." } },
+      { "title": "Reply", "body": ["What: it answers 'saved' with the photo's address.", "Why: the app can now show the photo without asking again."] },
+      { "title": "Show", "body": ["What: the album displays the thumbnail within a second.", "Why: Ana sees that the upload worked."] } ] },
+    { "type": "table", "title": "WHAT CAN GO WRONG", "boxes": "cells", "numbered": true, "heads": ["Situation", "What happens", "What the user sees"], "widths": [1.2, 1.6, 1.4], "rows": [
+      ["The signal drops during the upload", "The request stops. The server stores nothing.", "A retry button on the photo."],
+      ["The file is not an image", "The server answers with an error and stores nothing.", "A message: this file type is not supported."],
+      ["The file is over 10 MB after shrinking", "The server refuses it.", "A message that the photo is too large."] ] },
+    { "type": "callout", "kind": "limit", "title": "Where this example stops being true",
+      "text": "Some apps upload in several pieces, or in the background after the screen closes. This board follows the simplest case: one request, one photo." },
+    { "type": "footer", "legend": "The amber chip opens another board.", "note": "A teaching example with invented data. Nothing here comes from a real app." }
+  ]
+}

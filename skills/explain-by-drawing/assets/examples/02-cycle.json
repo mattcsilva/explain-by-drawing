@@ -1,5 +1,6 @@
 {
   "layout": "cycle",
+  "language": "en",
   "question": "How can feedback improve a paragraph?",
   "example": "A draft says “The system is fast.” A reader needs to know which task became faster and by how much.",
   "nodes": [
