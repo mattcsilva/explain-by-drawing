@@ -1,6 +1,6 @@
 # Explain by Drawing
 
-Ask a question and get a visual explanation in the language and format you need. The skill can create a diagram, update a board you already have, or walk you through an existing drawing.
+Ask a question and get a drawing with an explanation of what to follow and why it matters. The skill can create a diagram, update a board you already have, or walk you through an existing drawing in the language and format you need.
 
 ![A drawing that follows the word “cat” to a token ID and then to a vector](skills/explain-by-drawing/assets/examples/01-sequence.png)
 
@@ -11,7 +11,7 @@ Try asking about the same system in two ways.
 - “Why did the queue deliver the same message twice? Show the order of events here in chat.” A sequence diagram can show the service crashing between saving its work and acknowledging the message.
 - “When should the service reserve stock?” A flowchart can show where a duplicate takes a different path.
 
-See [both Mermaid diagrams](skills/explain-by-drawing/references/drawing-design.md). The agent can also draw objects changing over time, combine a diagram with a table, or use an interactive example when the environment supports it. You can specify the format or let the agent choose. An inline diagram can be the entire delivery.
+See [both Mermaid diagrams](skills/explain-by-drawing/references/drawing-design.md). The agent can also draw objects changing over time, combine a diagram with a table, or use an interactive example when the environment supports it. You can specify the format or let the agent choose. An inline diagram and a few sentences about the decisive step can be the entire lesson.
 
 ## Optional board generators in version 3
 

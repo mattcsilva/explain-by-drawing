@@ -1,11 +1,11 @@
 ---
 name: explain-by-drawing
-description: "Use when someone asks for a visual explanation, a diagram, an update to a drawing or a walkthrough of an existing visual. Requests include 'draw how it works', 'desenha pra eu entender' and 'mostre isso em um esquema'. Choose a representation that makes the answer visible, including Mermaid flowcharts and sequence diagrams, annotated drawings, editable boards or interactive demonstrations. Skip requests for text alone."
+description: "Teach through drawings and explanations that refer to what the learner can see. Use when someone asks for a visual explanation, a diagram, an update to a drawing or a walkthrough of an existing visual. Requests include 'draw how it works', 'desenha pra eu entender' and 'mostre isso em um esquema'. Choose from Mermaid flowcharts and sequence diagrams, annotated drawings, editable boards or interactive demonstrations. Skip requests for text alone."
 ---
 
 # Explain by Drawing
 
-Make the answer visible. Honor the learner's requested format, language, destination and depth. Prioritize accuracy, explanatory power, legibility and usability. When alternatives serve the reader equally well, choose the one that takes less work to produce and maintain. Spend extra detail wherever it changes what the reader can understand.
+Teach the answer through a drawing and words that help the learner read it. Show the relationship in the drawing. Explain what to notice and why it matters to the learner's question. Honor the requested format, language, destination and depth. Prioritize accuracy, explanatory power, legibility and usability. When alternatives serve the reader equally well, choose the one that takes less work to produce and maintain.
 
 ## Understand the task
 
@@ -32,6 +32,7 @@ Use one view when it answers the question. Combine views when they explain diffe
 
 ## Compose and teach
 
+- Put the explanation where the reader encounters the evidence, as an annotation on the drawing or prose next to it. Refer to a specific arrow, value, position or change and explain its consequence. For example, if a queue timeline shows “saved” before a crash and “acknowledged” never happens, explain why the queue delivers the same message again even though the first save succeeded. A title that names the topic leaves that question open.
 - Lead with the answer. Match the learner's language in labels, captions and explanations. At first use, give each essential term a plain meaning, role and concrete example. Teach its prerequisites first, respecting any requested omissions. For calculations show inputs, units, operation and meaning. For analogies show the correspondence and its limits.
 - Draw the evidence. Mark corresponding parts on shapes, put conditions on branches, show where a loop exits, or track a value through a transformation. When execution or storage matters, show where it happens, who controls it and what survives interruption.
 - Use fictional data for illustrations when none is supplied. Label assumptions, simplifications and limits. Verify specialized, changing or consequential claims against appropriate sources.
@@ -39,9 +40,9 @@ Use one view when it answers the question. Combine views when they explain diffe
 
 ## Review and deliver
 
-1. Trace the example on the drawing without the guide. Can the reader see why the result follows, including relevant alternatives and failure paths? Add missing evidence or change the representation if necessary.
+1. Trace the example through the drawing and its explanation. Can the reader point to the evidence for the answer? Do the nearby words explain how that evidence leads to the result? Repair whichever part leaves the reader guessing. Check relevant alternatives and failure paths.
 2. Inspect at reading size when possible. Check labels, arrows, contrast, clipping and reading order. Check Mermaid syntax and participants. Exercise interactive controls and verify resulting states. Report relevant verification limits accurately when the response format permits.
-3. Deliver what the learner needs to view, use or edit the result. One inline drawing can be complete. Add another format only when requested or useful for a concrete need such as previewing an otherwise inaccessible file. Keep required assets and navigation intact. Verify saved destinations. Give a brief reading cue or starting point when helpful. For source-only requests, return just the source.
+3. Deliver the drawing and its explanation together. An annotated board or an inline diagram with accompanying prose can be the whole lesson. With several views, guide the reader from the relevant detail in one to the next. When the lesson lives in a file, point the reply to its starting place. Honor explicit requests for source alone or a drawing without commentary. Add another format only for a concrete viewing or editing need. Verify saved destinations, assets and navigation.
 4. Avoid duplicate work. Reuse one source for related exports. Let tools generate repetitive geometry or serialization and inspect their results. Keep intermediate exports out of the answer unless needed. Preserve visual review even when generation is automated.
 
 ## Consult only relevant references
